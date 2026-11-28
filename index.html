@@ -197,6 +197,8 @@
     <form id="inquiry-form" class="wrap" action="https://formsubmit.co/capturedbykimberlyrose@gmail.com" method="POST" novalidate>
       <input type="hidden" name="_subject" value="New inquiry from your website">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://capturedbykimberlyrose.com/?sent=1#inquire">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label for="name">Your name(s) *</label><input id="name" name="Name" required autocomplete="name"></div>
       <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
@@ -222,6 +224,12 @@
       <div class="field full"><label for="vision">Tell me about your vision</label><textarea id="vision" name="Vision" placeholder="The vibe, the moments you can't miss, anything you'd love captured..."></textarea></div>
       <div class="form-foot"><button class="btn solid" type="submit">Send inquiry</button><p class="form-msg" id="form-msg" role="status"></p></div>
     </form>
+    <div class="thanks wrap" id="thanks" hidden>
+      <p class="thanks-title">Thank you<span id="thanks-name"></span>!</p>
+      <p class="thanks-body">Your inquiry is on its way, and I can&rsquo;t wait to hear more about your celebration. To get started even sooner, grab a time for your free 30-minute consultation call.</p>
+      <a class="btn solid calendly-link" id="thanks-book" href="#" target="_blank" rel="noopener">Book your 30-minute call</a>
+      <p class="thanks-note">Not ready yet? No worries, I&rsquo;ll reach out by email within 48 hours.</p>
+    </div>
   </section>
 
   <section id="kind-words" class="kind-words">
@@ -302,27 +310,54 @@
   }), { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+  const CALENDLY_URL = 'https://calendly.com/capturedbykimberlyrose/30min';
   const form = document.getElementById('inquiry-form');
   const msg = document.getElementById('form-msg');
+  const thanks = document.getElementById('thanks');
+
+  const showThanks = (fullName, emailAddr) => {
+    const first = (fullName || '').trim().split(/\s+/)[0] || '';
+    const params = new URLSearchParams();
+    if (fullName) params.set('name', fullName.trim());
+    if (emailAddr) params.set('email', emailAddr.trim());
+    const q = params.toString();
+    document.getElementById('thanks-book').href = CALENDLY_URL + (q ? (CALENDLY_URL.includes('?') ? '&' : '?') + q : '');
+    document.getElementById('thanks-name').textContent = first ? ', ' + first : '';
+    form.hidden = true;
+    thanks.hidden = false;
+    thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  if (new URLSearchParams(location.search).get('sent') === '1') {
+    let saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('ckr-inquiry') || '{}'); sessionStorage.removeItem('ckr-inquiry'); } catch (e) {}
+    showThanks(saved.name, saved.email);
+    try { history.replaceState(null, '', location.pathname + '#inquire'); } catch (e) {}
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     msg.className = 'form-msg'; msg.textContent = '';
     const missing = [...form.querySelectorAll('[required]')].filter(f => !f.value.trim());
     const email = form.querySelector('#email');
+    const name = form.querySelector('#name');
     if (missing.length) { msg.className = 'form-msg err'; msg.textContent = 'Please fill in the fields marked with *.'; missing[0].focus(); return; }
     if (!/^\S+@\S+\.\S+$/.test(email.value)) { msg.className = 'form-msg err'; msg.textContent = 'Please check your email address.'; email.focus(); return; }
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'Sending...';
+    const fullName = name.value, emailAddr = email.value;
     try {
       const res = await fetch('https://formsubmit.co/ajax/capturedbykimberlyrose@gmail.com', {
         method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
       });
-      if (!res.ok) throw new Error();
+      let data = {};
+      try { data = await res.json(); } catch (err) {}
+      if (!res.ok || data.success === false || data.success === 'false') throw new Error(data.message || 'send failed');
       form.reset();
-      msg.className = 'form-msg ok'; msg.textContent = 'Thank you! I’ll be in touch soon.';
-    } catch {
-      msg.className = 'form-msg err';
-      msg.innerHTML = 'Something went wrong. Please email me at <a href="mailto:capturedbykimberlyrose@gmail.com">capturedbykimberlyrose@gmail.com</a>.';
+      showThanks(fullName, emailAddr);
+    } catch (err) {
+      try { sessionStorage.setItem('ckr-inquiry', JSON.stringify({ name: fullName, email: emailAddr })); } catch (e2) {}
+      HTMLFormElement.prototype.submit.call(form);
     } finally { btn.disabled = false; btn.textContent = 'Send inquiry'; }
   });
   (() => {

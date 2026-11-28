@@ -448,3 +448,15 @@ section:has(> .folders) + .cta .flourish { margin-top: 20px; }
 /* smooth font loading: hold text until the brand fonts are ready */
 .hero-copy, .page-intro, header .brand { transition: opacity .5s ease; }
 .fonts-loading .hero-copy, .fonts-loading .page-intro, .fonts-loading header .brand { opacity: 0; }
+
+/* booking link + thank-you panel */
+.book-direct { margin-top: 14px; font-size: 18px; color: var(--muted); }
+.book-direct a { color: var(--blue-ink); text-decoration: none; border-bottom: 1px solid rgba(93,125,181,0.4); }
+.book-direct a:hover { border-bottom-color: var(--blue-ink); }
+.thanks { max-width: 680px; margin: 50px auto 0; text-align: center; padding: 48px 40px 44px; border: 1px solid var(--line); position: relative; background: rgba(255,255,255,0.45); }
+.thanks::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--line); pointer-events: none; }
+.thanks[hidden] { display: none; }
+.thanks-title { font-family: var(--script); font-size: 40px; color: var(--blue-ink); line-height: 1.4; }
+.thanks-body { margin: 12px auto 28px; max-width: 520px; color: var(--muted); }
+.thanks-note { margin-top: 18px; font-size: 16px; font-style: italic; color: var(--muted); }
+#inquiry-form[hidden] { display: none; }
