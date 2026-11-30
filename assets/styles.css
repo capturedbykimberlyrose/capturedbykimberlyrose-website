@@ -460,3 +460,7 @@ section:has(> .folders) + .cta .flourish { margin-top: 20px; }
 .thanks-body { margin: 12px auto 28px; max-width: 520px; color: var(--muted); }
 .thanks-note { margin-top: 18px; font-size: 16px; font-style: italic; color: var(--muted); }
 #inquiry-form[hidden] { display: none; }
+.addons-note { margin-top: 10px; font-size: 18px; font-style: italic; color: var(--blue-ink); }
+.addons-travel { margin-top: 10px; font-size: 17px; color: var(--muted); }
+.addons-note.top { margin: 0 0 28px; }
+.addons-quoted { margin-top: 8px; font-size: 12px; font-family: var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
