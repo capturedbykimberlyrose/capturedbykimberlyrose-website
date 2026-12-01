@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Event Websites | Captured by Kimberly Rose</title>
+<meta name="description" content="Custom event websites for bridal parties, bachelorette trips, birthdays and any celebration, by Captured by Kimberly Rose.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&display=block" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script>
+  document.documentElement.classList.add('fonts-loading');
+  (function () {
+    var done = function () { document.documentElement.classList.remove('fonts-loading'); };
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('400 1em "Beth Ellen"'),
+        document.fonts.load('400 1em "Cormorant Garamond"'),
+        document.fonts.load('italic 400 1em "Cormorant Garamond"'),
+        document.fonts.load('400 1em "Courier Prime"')
+      ]).then(done, done);
+      setTimeout(done, 2500);
+    } else { done(); }
+  })();
+</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="index.html">Captured by Kimberly Rose</a>
+    <ul class="links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#packages">Packages</a></li>
+      <li><a href="index.html#inquire">Inquire</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="page-intro">
+    <div class="wrap reveal">
+      <p class="eyebrow">Add-on</p>
+      <h2>Custom event <span class="script">websites</span></h2>
+      <p class="lede" style="margin: 0 auto;">Everything your guests need, all in one place. A custom website for your bridal party, bachelorette trip, birthday weekend or any celebration.</p>
+    </div>
+  </section>
+
+  <section class="ew-section">
+    <div class="wrap">
+      <div class="site-examples two">
+        <a class="site-example reveal" href="https://badger-13g8yf.my.canva.site/laney-s-bach" target="_blank" rel="noopener">
+          <div class="phone"><div class="phone-screen"><img src="assets/ew-laney.jpg" alt="Vegas bachelorette website with a Wild Wild Wife western theme and day-by-day itinerary" loading="lazy"></div></div>
+          <p class="site-title">Vegas Bachelorette</p>
+          <p class="site-meta">Las Vegas · day-by-day itinerary</p>
+          <span class="site-link">View the site &rarr;</span>
+        </a>
+        <a class="site-example reveal" href="https://badger-13g8yf.my.canva.site/weekend" target="_blank" rel="noopener">
+          <div class="phone"><div class="phone-screen"><img src="assets/ew-tulum.jpg" alt="Tulum bachelorette itinerary page with day-by-day plans and the Sea Shells and Wedding Bells outfit inspo" loading="lazy"></div></div>
+          <p class="site-title">Tulum Bachelorette</p>
+          <p class="site-meta">Itinerary · outfit inspo</p>
+          <span class="site-link">View the site &rarr;</span>
+        </a>
+      </div>
+      <div class="ew-details reveal">
+        <div>
+          <p class="eyebrow">What&rsquo;s included</p>
+          <ul class="ew-list">
+            <li>A welcome page</li>
+            <li>Your group</li>
+            <li>Day-by-day pages for each theme or itinerary, with outfit inspo</li>
+            <li>A page or two for accommodations, bunk arrangements &amp; logistics</li>
+            <li>1 round of edits</li>
+          </ul>
+        </div>
+        <div class="ew-price">
+          <p class="eyebrow">Pricing</p>
+          <p class="ew-amount">$100</p>
+          <p class="ew-note">when added to any content creation package</p>
+          <p class="ew-solo">$150 on its own</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal">
+      <div class="flourish"></div>
+      <h2>Let's capture <span class="script">your day</span></h2>
+      <a class="btn solid" href="index.html#inquire">Inquire</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="Captured by Kimberly Rose">
+    <div class="contact">
+      <a href="mailto:capturedbykimberlyrose@gmail.com">capturedbykimberlyrose@gmail.com</a>
+      <a href="https://www.instagram.com/capturedbykimberlyrose/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@capturedbykimberlyrose" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <small>Southern California · Available for travel worldwide · © <span id="yr">2026</span> Captured by Kimberly Rose</small>
+  </div>
+</footer>
+
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const toTop = () => { if (!location.hash) { window.scrollTo({ top: 0, behavior: 'instant' }); try { document.body.scrollIntoView({ block: 'start', behavior: 'instant' }); } catch (e) {} } };
+  toTop(); window.addEventListener('load', toTop); window.addEventListener('pageshow', toTop);
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
