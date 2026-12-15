@@ -234,6 +234,7 @@
       <div class="field full"><label for="vision">Tell me about your vision</label><textarea id="vision" name="Vision" placeholder="The vibe, the moments you can't miss, anything you'd love captured..."></textarea></div>
       <div class="form-foot"><button class="btn solid" type="submit">Send inquiry</button><p class="form-msg" id="form-msg" role="status"></p></div>
     </form>
+    <iframe name="inquiry-sender" id="inquiry-sender" title="Form sender" src="about:blank" hidden aria-hidden="true" tabindex="-1" style="display:none"></iframe>
     <div class="thanks wrap" id="thanks" hidden>
       <p class="thanks-title">Thank you<span id="thanks-name"></span>!</p>
       <p class="thanks-body">Your inquiry is on its way, and I can&rsquo;t wait to hear more about your celebration. To get started even sooner, grab a time for your free 30-minute consultation call.</p>
@@ -356,8 +357,21 @@
     if (!/^\S+@\S+\.\S+$/.test(email.value)) { e.preventDefault(); msg.className = 'form-msg err'; msg.textContent = 'Please check your email address.'; email.focus(); return; }
     sending = true;
     const btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; btn.textContent = 'Sending...';
+    btn.textContent = 'Sending...';
     try { sessionStorage.setItem('ckr-inquiry', JSON.stringify({ name: name.value, email: email.value })); } catch (e2) {}
+    // Send quietly in the background and show the thank-you on this page,
+    // so visitors always see their confirmation (no hop to FormSubmit and back).
+    const sender = document.getElementById('inquiry-sender');
+    if (sender) {
+      const nameVal = name.value, emailVal = email.value;
+      let done = false;
+      const finish = () => { if (done) return; done = true; try { sessionStorage.removeItem('ckr-inquiry'); } catch (e3) {} showThanks(nameVal, emailVal); };
+      form.target = 'inquiry-sender';
+      form.querySelector('[name=_next]').value = 'https://capturedbykimberlyrose.com/sent.html';
+      sender.addEventListener('load', finish, { once: true });
+      setTimeout(finish, 10000);
+    }
+    setTimeout(() => { btn.disabled = true; }, 0);
   });
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) { sending = false; const btn = form.querySelector('button[type=submit]'); btn.disabled = false; btn.textContent = 'Send inquiry'; }

@@ -540,3 +540,10 @@ a.site-example:hover .site-link { color: var(--blue-ink); }
 .addon-line-text strong { font-weight: 500; color: var(--charcoal); }
 .addon-line-text a { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--blue-ink); text-decoration: none; border-bottom: 1px solid rgba(93,125,181,0.4); padding-bottom: 1px; white-space: nowrap; }
 .addon-line-text a:hover { border-bottom-color: var(--blue-ink); }
+
+/* upcoming (placeholder) folder */
+.folder.upcoming .folder-cover { background: rgba(166, 190, 233, 0.22); border-style: dashed; }
+.upcoming-cover { flex-direction: column; gap: 8px; }
+.upcoming-label { font-family: var(--script); font-size: 28px; color: var(--blue-ink); }
+.upcoming-date { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.folder.upcoming { cursor: default; }
