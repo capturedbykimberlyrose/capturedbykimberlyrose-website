@@ -345,30 +345,22 @@
     try { history.replaceState(null, '', location.pathname + '#inquire'); } catch (e) {}
   }
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  let sending = false;
+  form.addEventListener('submit', (e) => {
+    if (sending) { e.preventDefault(); return; }
     msg.className = 'form-msg'; msg.textContent = '';
     const missing = [...form.querySelectorAll('[required]')].filter(f => !f.value.trim());
     const email = form.querySelector('#email');
     const name = form.querySelector('#name');
-    if (missing.length) { msg.className = 'form-msg err'; msg.textContent = 'Please fill in the fields marked with *.'; missing[0].focus(); return; }
-    if (!/^\S+@\S+\.\S+$/.test(email.value)) { msg.className = 'form-msg err'; msg.textContent = 'Please check your email address.'; email.focus(); return; }
+    if (missing.length) { e.preventDefault(); msg.className = 'form-msg err'; msg.textContent = 'Please fill in the fields marked with *.'; missing[0].focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email.value)) { e.preventDefault(); msg.className = 'form-msg err'; msg.textContent = 'Please check your email address.'; email.focus(); return; }
+    sending = true;
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'Sending...';
-    const fullName = name.value, emailAddr = email.value;
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/capturedbykimberlyrose@gmail.com', {
-        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
-      });
-      let data = {};
-      try { data = await res.json(); } catch (err) {}
-      if (!res.ok || data.success === false || data.success === 'false') throw new Error(data.message || 'send failed');
-      form.reset();
-      showThanks(fullName, emailAddr);
-    } catch (err) {
-      try { sessionStorage.setItem('ckr-inquiry', JSON.stringify({ name: fullName, email: emailAddr })); } catch (e2) {}
-      HTMLFormElement.prototype.submit.call(form);
-    } finally { btn.disabled = false; btn.textContent = 'Send inquiry'; }
+    try { sessionStorage.setItem('ckr-inquiry', JSON.stringify({ name: name.value, email: email.value })); } catch (e2) {}
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) { sending = false; const btn = form.querySelector('button[type=submit]'); btn.disabled = false; btn.textContent = 'Send inquiry'; }
   });
   (() => {
     const slider = document.getElementById('slider'); if (!slider) return;
