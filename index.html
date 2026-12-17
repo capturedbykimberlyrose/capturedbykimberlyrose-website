@@ -146,14 +146,15 @@
     </div>
     <div class="wrap addons reveal">
       <p class="addons-note top">Planning something shorter than 4 hours? I&rsquo;m happy to put together a custom quote. Just mention it in your inquiry.</p>
+      <p class="addons-travel top">Package prices include travel up to 50 miles from my home base in Normal Heights, San Diego (100 miles round trip). Anything beyond is quoted.</p>
       <p class="addons-title">À la carte</p>
       <p class="addons-list"><span>Extra hours of coverage</span><span>Extra social-ready edits</span><span>Second shooter for 200+ guests or longer coverage</span></p>
-      <p class="addons-quoted">All add-ons are custom quoted for your celebration.</p>
-      <p class="addons-travel">Package prices include travel up to 50 miles from my home base in Normal Heights, San Diego, one way (100 miles round trip). Anything beyond that is quoted.</p>
+      <p class="addons-quoted">All à la carte options are custom quoted for your celebration.</p>
     </div>
     <div class="wrap reveal">
       <div class="addon-line">
-        <p class="addon-line-label">Add-on</p>
+        <p class="addon-line-label">Add-ons</p>
+        <p class="addon-line-text"><span class="script">Film photography</span> on 35mm by a second shooter, in tandem with your package coverage<br>Starting at <strong>$400</strong>. The bigger your package, the better the rate. &nbsp;<a href="film-photography.html">See examples &rarr;</a></p>
         <p class="addon-line-text"><span class="script">Custom itinerary websites</span> for the bridal party, the birthday girl and everyone in between<br><strong>$100</strong> with any package &nbsp;<a href="event-websites.html">See examples &rarr;</a></p>
       </div>
     </div>
@@ -230,7 +231,9 @@
           <option value="">Select one</option><option>Instagram</option><option>TikTok</option><option>Google</option><option>Referral from a friend</option><option>Another vendor</option><option>Other</option>
         </select>
       </div>
-      <div class="field full check"><label class="check-label"><input type="checkbox" name="Add-on: custom itinerary website" value="Yes, add a custom itinerary website (+$100)"> Add a custom itinerary website (+$100)</label></div>
+      <input type="hidden" name="Add-ons" id="addons-field" value="None">
+      <div class="field full check"><label class="check-label"><input type="checkbox" class="addon-pick" value="35mm film photography (from $400)"> Add 35mm film photography (from $400)</label></div>
+      <div class="field full check"><label class="check-label"><input type="checkbox" class="addon-pick" value="Custom itinerary website (+$100)"> Add a custom itinerary website (+$100)</label></div>
       <div class="field full"><label for="vision">Tell me about your vision</label><textarea id="vision" name="Vision" placeholder="The vibe, the moments you can't miss, anything you'd love captured..."></textarea></div>
       <div class="form-foot"><button class="btn solid" type="submit">Send inquiry</button><p class="form-msg" id="form-msg" role="status"></p></div>
     </form>
@@ -346,6 +349,13 @@
     try { history.replaceState(null, '', location.pathname + '#inquire'); } catch (e) {}
   }
 
+  const addonsField = document.getElementById('addons-field');
+  const syncAddons = () => {
+    const picked = [...form.querySelectorAll('.addon-pick:checked')].map(c => c.value);
+    addonsField.value = picked.length ? picked.join(', ') : 'None';
+  };
+  form.querySelectorAll('.addon-pick').forEach(c => c.addEventListener('change', syncAddons));
+  syncAddons();
   let sending = false;
   form.addEventListener('submit', (e) => {
     if (sending) { e.preventDefault(); return; }
@@ -355,6 +365,7 @@
     const name = form.querySelector('#name');
     if (missing.length) { e.preventDefault(); msg.className = 'form-msg err'; msg.textContent = 'Please fill in the fields marked with *.'; missing[0].focus(); return; }
     if (!/^\S+@\S+\.\S+$/.test(email.value)) { e.preventDefault(); msg.className = 'form-msg err'; msg.textContent = 'Please check your email address.'; email.focus(); return; }
+    syncAddons();
     sending = true;
     const btn = form.querySelector('button[type=submit]');
     btn.textContent = 'Sending...';
