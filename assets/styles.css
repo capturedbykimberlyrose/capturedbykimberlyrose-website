@@ -699,3 +699,5 @@ section:has(> .folders) + .film-band + .cta { padding-top: 70px; }
 @media (min-width: 901px) { .pf-intro-card.lace { max-width: 740px; } }
 .pf-signoff { position: absolute; right: -36px; bottom: -26px; font-family: var(--script); font-size: 26px; color: var(--blue-ink); transform: rotate(-7deg); white-space: nowrap; pointer-events: none; }
 @media (max-width: 900px) { .pf-signoff { right: 10px; bottom: -24px; font-size: 22px; } }
+.form-msg.err .form-mail-btn { display: inline-block; margin: 12px auto 4px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #fff; background: var(--blue-ink); padding: 12px 20px; text-decoration: none; }
+.form-msg.err .form-mail-note { display: block; font-size: 15px; color: var(--muted); }

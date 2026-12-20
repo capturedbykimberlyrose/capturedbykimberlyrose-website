@@ -204,12 +204,9 @@
       <h2>Let's capture <span class="script">your day</span></h2>
       <p class="lede">Tell me a little about your celebration and I'll be in touch within 48 hours to set up your consultation call.</p>
     </div>
-    <form id="inquiry-form" class="wrap" action="https://formsubmit.co/capturedbykimberlyrose@gmail.com" method="POST" novalidate>
+    <form id="inquiry-form" class="wrap" action="https://formspree.io/f/xppryqvd" method="POST" novalidate>
       <input type="hidden" name="_subject" value="New inquiry from your website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://capturedbykimberlyrose.com/?sent=1#inquire">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label for="name">Your name(s) *</label><input id="name" name="Name" required autocomplete="name"></div>
       <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
       <div class="field"><label for="phone">Phone</label><input id="phone" name="Phone" type="tel" autocomplete="tel"></div>
@@ -371,26 +368,27 @@
     const btnLabel = btn.textContent;
     btn.disabled = true; btn.textContent = 'Sending...';
     const nameVal = name.value, emailVal = email.value;
-    // Send once, and only show the thank-you when FormSubmit confirms it arrived.
+    // Send once (via Formspree), and only show the thank-you when it confirms the inquiry arrived.
     // No automatic resend (that caused duplicate emails before).
     const data = Object.fromEntries(new FormData(form).entries());
-    delete data._next;
-    data._honey = ''; // real visitors run this script; bots posting directly still hit the honeypot
+    data._gotcha = ''; // real visitors run this script; bots posting directly still hit the honeypot
     const ctrl = ('AbortController' in window) ? new AbortController() : null;
     const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 25000);
     const fail = () => {
       sending = false; btn.disabled = false; btn.textContent = btnLabel;
       msg.className = 'form-msg err';
-      msg.innerHTML = 'Sorry, your inquiry didn&rsquo;t go through. Please try again, or email me at <a href="mailto:capturedbykimberlyrose@gmail.com">capturedbykimberlyrose@gmail.com</a>.';
+      const lines = Object.entries(data).filter(([k, v]) => k.charAt(0) !== '_' && String(v).trim()).map(([k, v]) => k + ': ' + v);
+      const mail = 'mailto:capturedbykimberlyrose@gmail.com?subject=' + encodeURIComponent('Inquiry from ' + nameVal) + '&body=' + encodeURIComponent('Hi Kimberly,\n\n' + lines.join('\n') + '\n');
+      msg.innerHTML = 'Sorry, your inquiry didn&rsquo;t go through. <a class="form-mail-btn" href="' + mail + '">Email my inquiry instead</a><span class="form-mail-note">Your answers are already filled in. Just press send.</span>';
     };
-    fetch('https://formsubmit.co/ajax/capturedbykimberlyrose@gmail.com', {
+    fetch('https://formspree.io/f/xppryqvd', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data),
       signal: ctrl ? ctrl.signal : undefined
-    }).then(r => r.json().catch(() => ({}))).then(res => {
+    }).then(r => r.json().catch(() => ({})).then(res => ({ httpOk: r.ok, res }))).then(({ httpOk, res }) => {
       clearTimeout(timer);
-      if (res && (res.success === true || res.success === 'true')) { showThanks(nameVal, emailVal); }
+      if (httpOk && res && res.ok !== false && !res.errors) { showThanks(nameVal, emailVal); }
       else { fail(); }
     }).catch(() => { clearTimeout(timer); fail(); });
   });
