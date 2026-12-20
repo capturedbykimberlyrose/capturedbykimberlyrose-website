@@ -372,8 +372,23 @@
     // No automatic resend (that caused duplicate emails before).
     const data = Object.fromEntries(new FormData(form).entries());
     data._gotcha = ''; // real visitors run this script; bots posting directly still hit the honeypot
-    const ctrl = ('AbortController' in window) ? new AbortController() : null;
-    const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 25000);
+    // Try Formspree first. Only if it doesn't accept the inquiry (error, monthly limit, outage)
+    // send it once to FormSubmit instead. If both fail, offer the prefilled email.
+    const send = (url, payload, ms) => {
+      const ctrl = ('AbortController' in window) ? new AbortController() : null;
+      const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, ms);
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(r => r.json().catch(() => ({})).then(res => {
+        clearTimeout(timer);
+        return r.ok && res && !res.errors && res.ok !== false && res.success !== false && res.success !== 'false';
+      })).catch(() => { clearTimeout(timer); return false; });
+    };
+    const backup = Object.assign({}, data, { _captcha: 'false', _template: 'table', _honey: '' });
+    delete backup._gotcha;
     const fail = () => {
       sending = false; btn.disabled = false; btn.textContent = btnLabel;
       msg.className = 'form-msg err';
@@ -381,16 +396,9 @@
       const mail = 'mailto:capturedbykimberlyrose@gmail.com?subject=' + encodeURIComponent('Inquiry from ' + nameVal) + '&body=' + encodeURIComponent('Hi Kimberly,\n\n' + lines.join('\n') + '\n');
       msg.innerHTML = 'Sorry, your inquiry didn&rsquo;t go through. <a class="form-mail-btn" href="' + mail + '">Email my inquiry instead</a><span class="form-mail-note">Your answers are already filled in. Just press send.</span>';
     };
-    fetch('https://formspree.io/f/xppryqvd', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(r => r.json().catch(() => ({})).then(res => ({ httpOk: r.ok, res }))).then(({ httpOk, res }) => {
-      clearTimeout(timer);
-      if (httpOk && res && res.ok !== false && !res.errors) { showThanks(nameVal, emailVal); }
-      else { fail(); }
-    }).catch(() => { clearTimeout(timer); fail(); });
+    send('https://formspree.io/f/xppryqvd', data, 15000)
+      .then(ok => ok ? true : send('https://formsubmit.co/ajax/capturedbykimberlyrose@gmail.com', backup, 20000))
+      .then(ok => { if (ok) { showThanks(nameVal, emailVal); } else { fail(); } });
   });
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) { sending = false; const btn = form.querySelector('button[type=submit]'); btn.disabled = false; btn.textContent = 'Send inquiry'; }
