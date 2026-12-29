@@ -701,3 +701,6 @@ section:has(> .folders) + .film-band + .cta { padding-top: 70px; }
 @media (max-width: 900px) { .pf-signoff { right: 10px; bottom: -24px; font-size: 22px; } }
 .form-msg.err .form-mail-btn { display: inline-block; margin: 12px auto 4px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #fff; background: var(--blue-ink); padding: 12px 20px; text-decoration: none; }
 .form-msg.err .form-mail-note { display: block; font-size: 15px; color: var(--muted); }
+.film-know { max-width: 680px; margin: 46px auto 0; text-align: center; padding: 24px 30px; background: rgba(166,190,233,0.16); border: 1px solid rgba(93,125,181,0.22); }
+.film-know p:last-child { margin-top: 6px; font-style: italic; color: var(--ink, #3B3A3D); line-height: 1.6; }
+@media (max-width: 900px) { .film-know { margin-top: 32px; padding: 20px 18px; } }
