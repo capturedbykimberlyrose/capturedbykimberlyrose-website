@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trevor &amp; Jackie, Lake Tahoe | Captured by Kimberly Rose</title>
+<meta name="description" content="Trevor and Jackie's Lake Tahoe wedding, captured entirely on 35mm film. Candid, behind-the-scenes film photography by Captured by Kimberly Rose.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&display=block" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script>
+  document.documentElement.classList.add('fonts-loading');
+  (function () {
+    var done = function () { document.documentElement.classList.remove('fonts-loading'); };
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('400 1em "Beth Ellen"'),
+        document.fonts.load('400 1em "Cormorant Garamond"'),
+        document.fonts.load('italic 400 1em "Cormorant Garamond"'),
+        document.fonts.load('400 1em "Courier Prime"')
+      ]).then(done, done);
+      setTimeout(done, 2500);
+    } else { done(); }
+  })();
+</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="index.html">Captured by Kimberly Rose</a>
+    <ul class="links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#packages">Packages</a></li>
+      <li><a href="index.html#inquire">Inquire</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="page-intro">
+    <div class="wrap reveal">
+      <a class="back-link" href="portfolio.html">&larr; All work</a>
+      <p class="eyebrow">Wedding · Lake Tahoe</p>
+      <h2>Trevor &amp; <span class="script" style="display:inline">Jackie</span></h2>
+      <p class="film-only-stamp">Film photography only · 35mm</p>
+      <p class="lede" style="margin: 14px auto 0;">Their day, captured entirely on 35mm film. Candid, behind-the-scenes moments in soft mountain light.</p>
+    </div>
+  </section>
+
+  <section class="ew-section film-section" style="padding-top: 20px;">
+    <div class="wrap">
+      <div class="film-row three">
+        <figure class="film-shot reveal"><img src="assets/film-venue.jpg" alt="Trevor and Jackie's ceremony site set with gold chairs above Lake Tahoe, shot on 35mm film" loading="lazy"></figure>
+        <figure class="film-shot reveal"><img src="assets/film-kiss.jpg" alt="First kiss at a lakeside mountain ceremony, shot on 35mm film" loading="lazy"></figure>
+        <figure class="film-shot reveal"><img src="assets/film-dog.jpg" alt="Dog in a little tuxedo bib sitting in front of the floral ceremony cross, shot on 35mm film" loading="lazy"></figure>
+      </div>
+      <div class="film-row one">
+        <figure class="film-shot wide reveal"><img src="assets/film-getting-ready.jpg" alt="Groomsmen laughing around a pool table while getting ready, shot on 35mm film" loading="lazy"></figure>
+      </div>
+      <div class="film-row two">
+        <figure class="film-shot reveal"><img src="assets/film-handoff.jpg" alt="Father of the bride handing her off to the groom at the ceremony, shot on 35mm film" loading="lazy"></figure>
+        <figure class="film-shot reveal"><img src="assets/film-table.jpg" alt="Long reception table with blue glassware and napkins, shot on 35mm film" loading="lazy"></figure>
+      </div>
+      <p class="center reveal" style="text-align:center;margin-top:44px;"><a class="addon-link" href="film-photography.html">Add film photography to your day &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal">
+      <div class="flourish"></div>
+      <h2>Let's capture <span class="script">your day</span></h2>
+      <a class="btn solid" href="index.html#inquire">Inquire</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="Captured by Kimberly Rose">
+    <div class="contact">
+      <a href="mailto:capturedbykimberlyrose@gmail.com">capturedbykimberlyrose@gmail.com</a>
+      <a href="https://www.instagram.com/capturedbykimberlyrose/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@capturedbykimberlyrose" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <small>Southern California · Available for travel worldwide · © <span id="yr">2026</span> Captured by Kimberly Rose</small>
+  </div>
+</footer>
+
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const toTop = () => { if (!location.hash) { window.scrollTo({ top: 0, behavior: 'instant' }); try { document.body.scrollIntoView({ block: 'start', behavior: 'instant' }); } catch (e) {} } };
+  toTop(); window.addEventListener('load', toTop); window.addEventListener('pageshow', toTop);
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
